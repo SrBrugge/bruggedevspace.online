@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Linux</title>
+    <link rel="stylesheet" href="/bruggedevspace.online/styles.css">
+</head>
+
+<body class="wiki-page">
+    <header>
+        <nav>
+            <ul>
+                <li><a href="https://bruggedevspace.online">Home</a></li>
+                <li><a href="https://bruggedevspace.online/wiki_linux">Wiki Linux</a></li>
+                <li><a href="https://www.linkedin.com/in/lucasbrugge/" target="_blank">Linkedin</a></li>
+                <li><a href="https://github.com/SrBrugge" target="_blank">GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div>
+        <aside class="sidebar">
+            <h2>Tópicos</h2>
+            <a href="#energi">1. Gestão de Energia e Inicialização</a>
+            <a href="#help">2. Comandos de Ajuda e Documentação</a>
+            <a href="#dir">3. Navegação e Gestão de Diretórios e Arquivos</a>
+            <a href="#reading">4. Leitura de Conteúdo e Filtragem</a>
+            <a href="#infoSist">5. Informações do Sistema e Rede</a>
+            <a href="#moniProces">6. Monitoramento de Processos e Hardware</a>
+            <a href="#utilities">7. Utilidades Gerais</a>
+        </aside>
+    </div>
+    <main>
+        <section class="hero">
+            <h1>Comandos Básicos LINUX</h1>
+            <h2 id="energi">Gestão de Energia e Inicialização</h2>
+            <p>Estes comandos geralmente exigem privilégios de superusuário (sudo).</p>
+            <ul>
+                <li>reboot: Reinicializa o computador.</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> sudo reboot.</li>
+                </ul>
+                <li>shutdown: Desliga ou agenda o desligamento/reinício.</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> shutdown -h 19:20 (desliga às 19:20) ou shutdown -r now
+                        (reinicia agora).</li>
+                </ul>
+                <li>poweroff: Desliga o computador imediatamente.</li>
+            </ul>
+            <h2 id="help">Comandos de Ajuda e Documentação</h2>
+            <p>Fundamentais para entender como outros comandos funcionam sem sair do terminal.</p>
+            <ul>
+                <li>man: Abre o manual completo de um comando.<br>Para sair, pressione a tecla q</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> man ls.</li>
+                </ul>
+                <li>--help: Exibe um resumo rápido das funções e parâmetros de um comando diretamente na tela</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> ls --help</li>
+                </ul>
+                <li>help: Mostra informações sobre comandos internos do shell.</li>
+                <li>apropos: Busca comandos por palavra-chave ou tópico.</li>
+                <li>whatis: Fornece uma descrição breve de uma linha sobre o comando.</li>
+                <li>info / pinfo: Leitores de documentação técnica do sistema.</li>
+            </ul>
+            <h2 id="dir">Navegação e Gestão de Diretórios e Arquivos</h2>
+            <p>Organize sua estrutura de pastas e crie novos arquivos.</p>
+            <ul>
+                <li>pwd: Imprime o caminho completo do diretório atual</li>
+                <li>ls: Lista o conteúdo de uma pasta</li>
+                <ul>
+                    <li>Use ls -a para ver arquivos ocultos ou ls -l para detalhes de permissões</li>
+                </ul>
+                <li>cd: Muda de diretório</li>
+                <ul>
+                    <li>Utilize cd .. para subir um nível na árvore de pastas</li>
+                </ul>
+                <li>mkdir: Cria pastas</li>
+                <ul>
+                    <li>Para nomes com espaços, use aspas: mkdir "Nova Pasta"</li>
+                </ul>
+                <li>rmdir: Remove diretórios vazios</li>
+                <li>touch: Frequentemente utilizado para criar arquivos vazios rapidamente</li>
+                <ul>
+                    <li>Embora não tenha sido criado especificamente com esse único propósito, é o comando que quase
+                        todos
+                        os usuários utilizam para criar arquivos vazios do zero de forma rápida pelo terminal</li>
+                    <li><span class="example">Exemplo:</span> touch brugge.txt</li>
+                    <li>Como funciona: Ao executar o comando seguido do nome desejado, o sistema cria um arquivo novo
+                        naquele
+                        diretório</li>
+                    <li>Dica: Você não é obrigado a colocar uma extensão (como .txt ou .doc), mas utilizá-las facilita a
+                        identificação do tipo de arquivo que você criou
+                        Após criá-lo, você pode verificar a existência do novo arquivo utilizando o comando ls</li>
+                </ul>
+                <li>cp: Copia arquivos ou pastas</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> cp curso_de_terminal.txt ~/brugge/pasta2/</li>
+                </ul>
+                <li>mv: Move ou renomeia arquivos e pastas</li>
+                <ul>
+                    <li>Exemplo (Renomear): mv diolinux.txt curso_de_terminal.txt</li>
+                    <li>Exemplo (Mover): mv arquivo.txt /home/usuario/documentos/.</li>
+                    <li>O que faz: No primeiro exemplo, ele altera o nome do arquivo original para o novo nome; no
+                        segundo, ele altera o caminho do arquivo no sistema</li>
+                </ul>
+                <li>rm: Exclui arquivos, por padrão, ele não remove pastas.</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> rm curso_de_terminal.txt</li>
+                </ul>
+                <li>Use rm -rf para forçar a remoção recursiva de pastas com conteúdo (use com cuidado!)</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> rm -rf curso_de_terminal.</li>
+                    <li><span class="att">Atenção:</span> Use com extremo cuidado. O parâmetro -r indica que a remoção é
+                        recursiva (apaga tudo o
+                        que está dentro) e o -f força a ação.</li>
+                    <li>Nunca execute sudo rm -rf /, pois isso apagaria todo o seu disco rígido</li>
+                </ul>
+                <li>nano: Editor de texto simples para editar arquivos diretamente no terminal</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> nano dio.txt</li>
+                    <li>Como usar: Ao abrir, você pode digitar o texto normalmente</li>
+                    <li>Para sair e salvar, utilize o atalho Ctrl + X, seguido de S (para confirmar que deseja salvar) e
+                        Enter</li>
+                </ul>
+                <li>find: Busca arquivos.</li>
+                <li><span class="example">Exemplo:</span> find . -name "*.txt" busca todos os arquivos .txt a partir da
+                    pasta atual</li>
+            </ul>
+            <h2 id="reading">Leitura de Conteúdo e Filtragem</h2>
+            <p>Ferramentas para inspecionar o que há dentro dos arquivos.</p>
+            <ul>
+                <li>cat: Exibe todo o conteúdo de um arquivo na tela</li>
+                <li>tail: Mostra as últimas linhas, ideal para monitorar logs</li>
+                <li>less: Permite ler arquivos grandes por partes, evitando travamentos</li>
+                <li>grep: Filtra textos por palavras-chave</li>
+                <li>| (Pipe): Canaliza a saída de um comando para ser a entrada de outro</li>
+                <ul>
+                    <li><span class="example">Exemplo:</span> ls | grep "projeto".</li>
+                </ul>
+            </ul>
+            <h2 id="infoSist">Informações do Sistema e Rede</h2>
+            <p>Monitore a identidade da máquina e sua conectividade.</p>
+            <ul>
+                <li>whoami: Identifica qual usuário está logado</li>
+                <li>hostname: Exibe o nome do host</li>
+                <li>Use hostname -I para ver seus IPs</li>
+                <li>uname -r: Exibe a versão do Kernel do sistema</li>
+                <li>ip a: Mostra detalhes completos das interfaces de rede e IPs</li>
+                <li>ping: Testa a conexão com servidores externos</li>
+                <li>history: Mostra o histórico de comandos digitados</li>
+            </ul>
+            <h2 id="moniProces">Monitoramento de Processos e Hardware</h2>
+            <p>Verifique o desempenho do computador e dispositivos conectados.</p>
+            <ul>
+                <li>free -h: Exibe a memória RAM disponível de forma legível</li>
+                <li>top / htop: Monitores de sistema em tempo real (o htop é mais visual e interativo)</li>
+                <li>ps aux: Lista todos os processos rodando no sistema</li>
+                <li>pgrep: Encontra o ID de um processo pelo nome</li>
+                <li>kill: Encerra um processo através do seu ID</li>
+                <li>df -h: Mostra o espaço disponível em disco</li>
+                <li>lsblk: Lista as partições e discos no formato de árvore</li>
+                <li>ncdu: Analisador de uso de disco interativo (precisa ser instalado)</li>
+                <li>lscpu, lsusb, lspci: Listam informações sobre CPU, dispositivos USB e barramentos PCI,
+                    respectivamente
+                </li>
+            </ul>
+            <h2 id="utilities">Utilidades Gerais</h2>
+            <ul>
+                <li>clear: Limpa a tela do terminal</li>
+                <li>>>: Redireciona a saída de um comando para anexar em um arquivo</li>
+                <li><span class="example">Exemplo:</span> whoami >> usuarios.txt</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 Lucas Brugge de Almeida - Wiki Linux</p>
+    </footer>
+</body>
+
+</html>
